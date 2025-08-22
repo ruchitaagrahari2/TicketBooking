@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking App UI Clone</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+        header {
+            background: #1976d2;
+            color: #fff;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        .search-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: flex-end;
+        }
+        .search-section label {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            display: block;
+            color: #555;
+        }
+        .search-section input, .search-section select {
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 180px;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .search-section button {
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-section button:hover {
+            background: #1256a3;
+        }
+        .results {
+            margin-top: 2rem;
+        }
+        .card {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 6px 24px rgba(25, 118, 210, 0.13);
+        }
+        .card img {
+            width: 160px;
+            height: 110px;
+            object-fit: cover;
+        }
+        .card-details {
+            padding: 1rem 1.5rem;
+            flex: 1;
+        }
+        .card-details h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+            color: #1976d2;
+        }
+        .card-details p {
+            margin: 0.2rem 0;
+            color: #444;
+            font-size: 0.98rem;
+        }
+        .book-btn {
+            background: #43a047;
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-right: 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .book-btn:hover {
+            background: #2e7031;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .search-section { flex-direction: column; }
+            .card { flex-direction: column; }
+            .card img { width: 100%; height: 160px; }
+            .book-btn { margin: 1rem 0 0 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Travel Booking App
+    </header>
+    <div class="container">
+        <form class="search-section" id="searchForm">
+            <div>
+                <label for="from">From</label>
+                <input type="text" id="from" placeholder="City or Airport" required>
+            </div>
+            <div>
+                <label for="to">To</label>
+                <input type="text" id="to" placeholder="City or Airport" required>
+            </div>
+            <div>
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </div>
+            <div>
+                <label for="type">Type</label>
+                <select id="type">
+                    <option value="flight">Flight</option>
+                    <option value="hotel">Hotel</option>
+                </select>
+            </div>
+            <button type="submit">Search</button>
+        </form>
+        <div class="results" id="results"></div>
+    </div>
+    <script>
+        const sampleFlights = [
+            {
+                from: "New York",
+                to: "London",
+                date: "2025-06-28",
+                airline: "SkyJet Airways",
+                price: "$499",
+                img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                from: "New York",
+                to: "London",
+                date: "2025-06-29",
+                airline: "BlueSky Airlines",
+                price: "$530",
+                img: "https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                from: "Paris",
+                to: "Rome",
+                date: "2025-06-29",
+                airline: "EuroFly",
+                price: "$210",
+                img: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80"
+            }
+        ];
+        const sampleHotels = [
+            {
+                city: "London",
+                date: "2025-06-28",
+                name: "Grand Royal Hotel",
+                price: "$120/night",
+                img: "https://images.unsplash.com/photo-1501117716987-c8e1ecb2100b?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                city: "London",
+                date: "2024-07-10",
+                name: "City Center Inn",
+                price: "$95/night",
+                img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                city: "Rome",
+                date: "2024-07-15",
+                name: "Roma Palace",
+                price: "$110/night",
+                img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80"
+            }
+        ];
+
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const from = document.getElementById('from').value.trim();
+            const to = document.getElementById('to').value.trim();
+            const date = document.getElementById('date').value;
+            const type = document.getElementById('type').value;
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+
+            if (type === 'flight') {
+                const flights = sampleFlights.filter(f =>
+                    f.from.toLowerCase() === from.toLowerCase() &&
+                    f.to.toLowerCase() === to.toLowerCase() &&
+                    f.date === date
+                );
+                if (flights.length === 0) {
+                    resultsDiv.innerHTML = '<p>No flights found.</p>';
+                } else {
+                    flights.forEach(f => {
+                        resultsDiv.innerHTML += `
+                            <div class="card">
+                                <img src="${f.img}" alt="Flight">
+                                <div class="card-details">
+                                    <h3>${f.from} → ${f.to}</h3>
+                                    <p>Airline: ${f.airline}</p>
+                                    <p>Date: ${f.date}</p>
+                                    <p>Price: <strong>${f.price}</strong></p>
+                                </div>
+                                <button class="book-btn" onclick="alert('Flight booked!')">Book</button>
+                            </div>
+                        `;
+                    });
+                }
+            } else {
+                const hotels = sampleHotels.filter(h =>
+                    h.city.toLowerCase() === to.toLowerCase() &&
+                    h.date === date
+                );
+                if (hotels.length === 0) {
+                    resultsDiv.innerHTML = '<p>No hotels found.</p>';
+                } else {
+                    hotels.forEach(h => {
+                        resultsDiv.innerHTML += `
+                            <div class="card">
+                                <img src="${h.img}" alt="Hotel">
+                                <div class="card-details">
+                                    <h3>${h.name}</h3>
+                                    <p>City: ${h.city}</p>
+                                    <p>Date: ${h.date}</p>
+                                    <p>Price: <strong>${h.price}</strong></p>
+                                </div>
+                                <button class="book-btn" onclick="alert('Hotel booked!')">Book</button>
+                            </div>
+                        `;
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
